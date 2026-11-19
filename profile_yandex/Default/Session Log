@@ -157,3 +157,163 @@
 2026-10-18 09:31:40.655 [18] RemoveKeepAlive: keep_alives=1
 2026-10-18 09:31:44.501 [7] AppendCommands
 2026-10-18 09:31:45.570 [0] CommandStorageBackend done
+2026-11-19 08:25:31.586 [0] InitSessionLog done
+2026-11-19 08:25:31.597 [1] New session 26.10.3.771 (spaces: 1)
+2026-11-19 08:25:31.597 [0] ScheduleResetCommands
+2026-11-19 08:25:31.597 [0] ClearPendingCommands
+2026-11-19 08:25:31.597 [0] RegisterProfile background mode
+2026-11-19 08:25:31.603 [1] AddKeepAlive: keep_alives=2
+2026-11-19 08:25:31.603 [0] Request last session windows
+2026-11-19 08:25:31.603 [0] ReadLastSessionCommands
+2026-11-19 08:25:31.603 [3]   SessionState (3)
+2026-11-19 08:25:31.603 [0]     13436789500641637: 35
+2026-11-19 08:25:31.603 [0]     13436789131044143: 30
+2026-11-19 08:25:31.603 [0]     13436788713292850: 78
+2026-11-19 08:25:31.603 [1]   Init
+2026-11-19 08:25:31.614 [0]   Init done
+2026-11-19 08:25:31.614 [0]   ReadCommandsFromFile
+2026-11-19 08:25:31.614 [1]   ReadCommandsFromFile done: 35 (92)
+2026-11-19 08:25:31.615 [0] ReadLastSessionCommands done
+2026-11-19 08:25:31.615 [1] GetLastSession synchronously
+2026-11-19 08:25:31.629 [0] OnGotSession: windows=1, tabs=2, pinned=0, ignored=0, ignored_pinned=0, spaces=1
+2026-11-19 08:25:31.629 [0] IsReadyToProcessSessionWindows
+2026-11-19 08:25:31.636 [0] IsReadyToProcessSessionWindows
+2026-11-19 08:25:31.636 [0] OnGotSession(apps): windows=0, tabs=0, pinned=0, ignored=0, ignored_pinned=0, spaces=0
+2026-11-19 08:25:31.636 [1] IsReadyToProcessSessionWindows
+2026-11-19 08:25:31.636 [0] GetLastSession synchronously done
+2026-11-19 08:25:31.639 [1] AddKeepAlive: keep_alives=2
+2026-11-19 08:25:31.684 [0] WindowOpened
+2026-11-19 08:25:31.684 [1] OnSpaceAdded: 1856471805
+2026-11-19 08:25:31.684 [1] OnActiveSpaceChanged
+2026-11-19 08:25:31.685 [1] RestoreSpaces
+2026-11-19 08:25:31.688 [1] OnTabInsertedAt: tabs=1, pinned=0, space=1856471805
+2026-11-19 08:25:31.708 [1] OnTabInsertedAt: tabs=2, pinned=0, space=1856471805
+2026-11-19 08:25:31.708 [1] ActiveTabChanged
+2026-11-19 08:25:31.742 [0] Sync shared tabs in spaces
+2026-11-19 08:25:31.743 [0] Session restored
+2026-11-19 08:25:31.743 [0] OnWindowsAndTabsRestored
+2026-11-19 08:25:31.743 [0] ! LostTabs=3; LostPinnedTabs=0
+2026-11-19 08:25:31.746 [0] Launch
+2026-11-19 08:25:31.766 [1] RemoveKeepAlive: keep_alives=1
+2026-11-19 18:19:38.185 [0] InitSessionLog done
+2026-11-19 18:19:38.190 [1] New session 26.10.3.771 (spaces: 1)
+2026-11-19 18:19:38.190 [1] SetRestoreAfterCrash
+2026-11-19 18:19:38.190 [0] ClearPendingCommands
+2026-11-19 18:19:38.246 [0] RegisterProfile background mode
+2026-11-19 18:19:38.264 [1] OpenTabsInBrowser
+2026-11-19 18:19:38.267 [1] AddKeepAlive: keep_alives=2
+2026-11-19 18:19:38.267 [0] ReadLastSessionCommands
+2026-11-19 18:19:38.267 [6]   SessionState (1)
+2026-11-19 18:19:38.267 [0]     13436789500641637: 35
+2026-11-19 18:19:38.267 [1]   Init
+2026-11-19 18:19:38.272 [0]   Init done
+2026-11-19 18:19:38.272 [0]   ReadCommandsFromFile
+2026-11-19 18:19:38.273 [1]   ReadCommandsFromFile done: 35 (92)
+2026-11-19 18:19:38.273 [0] ReadLastSessionCommands done
+2026-11-19 18:19:38.320 [0] WindowOpened
+2026-11-19 18:19:38.320 [1] OnSpaceAdded: 1856471849
+2026-11-19 18:19:38.320 [1] OnActiveSpaceChanged
+2026-11-19 18:19:38.354 [1] OnTabInsertedAt: tabs=1, pinned=0, space=1856471849
+2026-11-19 18:19:38.354 [0] ActiveTabChanged
+2026-11-19 18:19:38.369 [1] AddKeepAlive: keep_alives=2
+2026-11-19 18:19:38.369 [0] Request last session windows
+2026-11-19 18:19:38.369 [0] ReadLastSessionCommands
+2026-11-19 18:19:38.369 [0]   ReadCommandsFromFile
+2026-11-19 18:19:38.369 [1]   ReadCommandsFromFile done: 35 (92)
+2026-11-19 18:19:38.369 [0] ReadLastSessionCommands done
+2026-11-19 18:19:38.369 [1] GetLastSession asynchronously
+2026-11-19 18:19:38.369 [0] Launch
+2026-11-19 18:19:38.450 [0] OnGotSession: windows=1, tabs=2, pinned=0, ignored=0, ignored_pinned=0, spaces=1
+2026-11-19 18:19:38.450 [0] IsReadyToProcessSessionWindows
+2026-11-19 18:19:38.471 [0] IsReadyToProcessSessionWindows
+2026-11-19 18:19:38.494 [0] OnGotSession(apps): windows=0, tabs=0, pinned=0, ignored=0, ignored_pinned=0, spaces=0
+2026-11-19 18:19:38.494 [1] IsReadyToProcessSessionWindows
+2026-11-19 18:19:38.494 [1] RestoreSpaces
+2026-11-19 18:19:38.517 [1] OnTabInsertedAt: tabs=2, pinned=0, space=1856471849
+2026-11-19 18:19:38.517 [0] ActiveTabChanged
+2026-11-19 18:19:38.540 [1] OnTabInsertedAt: tabs=3, pinned=0, space=1856471849
+2026-11-19 18:19:38.540 [1] ActiveTabChanged
+2026-11-19 18:19:38.546 [0] Sync shared tabs in spaces
+2026-11-19 18:19:38.547 [1] OnTabClosing: tabs=2, pinned=0, space=0
+2026-11-19 18:19:38.547 [0] OnTabDetached
+2026-11-19 18:19:38.548 [0] SetRestoreAfterCrash
+2026-11-19 18:19:38.548 [0] Session restored
+2026-11-19 18:19:38.551 [0] ScheduleResetCommands
+2026-11-19 18:19:38.551 [0] ClearPendingCommands
+2026-11-19 18:19:38.551 [2] BuildCommandsForBrowser
+2026-11-19 18:19:38.551 [0] OnWindowsAndTabsRestored
+2026-11-19 18:19:38.551 [0] ! LostTabs=1; LostPinnedTabs=0
+2026-11-19 18:19:38.585 [1] RemoveKeepAlive: keep_alives=1
+2026-11-19 18:19:44.570 [61] AppendCommandsWithReset
+2026-11-19 18:19:44.570 [0] TruncateOrOpenFile
+2026-11-19 18:19:44.570 [0] OpenAndWriteHeader
+2026-11-19 18:19:44.620 [0] OpenAndWriteHeader done
+2026-11-19 18:19:44.620 [0] TruncateOrOpenFile done
+2026-11-19 18:19:44.722 [18] AddKeepAlive: keep_alives=2
+2026-11-19 18:19:44.722 [18] RemoveKeepAlive: keep_alives=1
+2026-11-19 18:19:45.771 [6] AddKeepAlive: keep_alives=2
+2026-11-19 18:19:45.910 [6] RemoveKeepAlive: keep_alives=1
+2026-11-19 18:19:47.643 [8] AppendCommands
+2026-11-19 18:20:06.459 [0] ScheduleResetCommands
+2026-11-19 18:20:06.459 [1] ClearPendingCommands
+2026-11-19 18:20:06.459 [2] BuildCommandsForBrowser
+2026-11-19 18:20:08.958 [42] AppendCommandsWithReset
+2026-11-19 18:20:08.958 [0] TruncateOrOpenFile
+2026-11-19 18:20:08.958 [0] OpenAndWriteHeader
+2026-11-19 18:20:08.960 [0] OpenAndWriteHeader done
+2026-11-19 18:20:08.961 [0] TruncateOrOpenFile done
+2026-11-19 18:20:32.297 [6] AppendCommands
+2026-11-19 18:20:35.460 [6] AppendCommands
+2026-11-19 18:20:38.800 [7] AppendCommands
+2026-11-19 18:20:45.142 [1] AppendCommands
+2026-11-19 18:20:45.152 [0] Flush done
+2026-11-19 18:20:50.251 [0] ActiveTabChanged
+2026-11-19 18:20:51.009 [3] AppendCommands
+2026-11-19 18:20:53.083 [0] CommandStorageBackend done
+2026-11-19 18:21:00.068 [0] InitSessionLog done
+2026-11-19 18:21:00.068 [1] New session 26.10.3.771 (spaces: 1)
+2026-11-19 18:21:00.069 [0] ScheduleResetCommands
+2026-11-19 18:21:00.069 [0] ClearPendingCommands
+2026-11-19 18:21:00.069 [0] RegisterProfile background mode
+2026-11-19 18:21:00.082 [1] AddKeepAlive: keep_alives=2
+2026-11-19 18:21:00.082 [0] Request last session windows
+2026-11-19 18:21:00.082 [0] ReadLastSessionCommands
+2026-11-19 18:21:00.082 [3]   SessionState (3)
+2026-11-19 18:21:00.082 [0]     13439586008958659: 24
+2026-11-19 18:21:00.082 [0]     13439585984570863: 43
+2026-11-19 18:21:00.082 [0]     13436789500641637: 35
+2026-11-19 18:21:00.082 [1]   Init
+2026-11-19 18:21:00.083 [0]   Init done
+2026-11-19 18:21:00.083 [0]   ReadCommandsFromFile
+2026-11-19 18:21:00.084 [1]   ReadCommandsFromFile done: 24 (65)
+2026-11-19 18:21:00.084 [0] ReadLastSessionCommands done
+2026-11-19 18:21:00.084 [1] GetLastSession synchronously
+2026-11-19 18:21:00.103 [0] OnGotSession: windows=1, tabs=2, pinned=0, ignored=0, ignored_pinned=0, spaces=1
+2026-11-19 18:21:00.103 [0] IsReadyToProcessSessionWindows
+2026-11-19 18:21:00.111 [0] IsReadyToProcessSessionWindows
+2026-11-19 18:21:00.112 [0] OnGotSession(apps): windows=0, tabs=0, pinned=0, ignored=0, ignored_pinned=0, spaces=0
+2026-11-19 18:21:00.112 [1] IsReadyToProcessSessionWindows
+2026-11-19 18:21:00.112 [0] GetLastSession synchronously done
+2026-11-19 18:21:00.114 [1] AddKeepAlive: keep_alives=2
+2026-11-19 18:21:00.164 [0] WindowOpened
+2026-11-19 18:21:00.164 [1] OnSpaceAdded: 1856471930
+2026-11-19 18:21:00.164 [1] OnActiveSpaceChanged
+2026-11-19 18:21:00.165 [1] RestoreSpaces
+2026-11-19 18:21:00.186 [1] OnTabInsertedAt: tabs=1, pinned=0, space=1856471930
+2026-11-19 18:21:00.186 [0] ActiveTabChanged
+2026-11-19 18:21:00.225 [1] OnTabInsertedAt: tabs=2, pinned=0, space=1856471930
+2026-11-19 18:21:00.226 [0] Sync shared tabs in spaces
+2026-11-19 18:21:00.227 [0] Session restored
+2026-11-19 18:21:00.227 [0] OnWindowsAndTabsRestored
+2026-11-19 18:21:00.229 [0] Launch
+2026-11-19 18:21:00.250 [1] RemoveKeepAlive: keep_alives=1
+2026-11-19 18:21:07.553 [103] AppendCommandsWithReset
+2026-11-19 18:21:07.553 [0] TruncateOrOpenFile
+2026-11-19 18:21:07.553 [0] OpenAndWriteHeader
+2026-11-19 18:21:07.553 [0] OpenAndWriteHeader done
+2026-11-19 18:21:07.553 [0] TruncateOrOpenFile done
+2026-11-19 18:21:07.569 [18] AddKeepAlive: keep_alives=2
+2026-11-19 18:21:07.569 [18] RemoveKeepAlive: keep_alives=1
+2026-11-19 18:21:11.937 [8] AppendCommands
+2026-11-19 18:21:16.199 [7] AppendCommands
+2026-11-19 18:21:17.692 [0] CommandStorageBackend done

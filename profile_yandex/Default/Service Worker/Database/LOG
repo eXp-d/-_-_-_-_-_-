@@ -1,7 +1,7 @@
-2026/10/18-12:31:31.912 3978 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Service Worker\Database is locked for recovering successfully
-2026/10/18-12:31:31.914 3978 Reusing MANIFEST C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Service Worker\Database/MANIFEST-000001
-2026/10/18-12:31:31.914 3978 Recovering log #3
-2026/10/18-12:31:31.914 3978 Reusing old log C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Service Worker\Database/000003.log 
-2026/10/18-12:31:45.622 3994 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Service Worker\Database, waiting for background work finished
-2026/10/18-12:31:45.622 3994 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Service Worker\Database, background work finished
-2026/10/18-12:31:46.743 3994 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Service Worker\Database unlocked successfully
+2026/11/19-21:21:00.079 3e10 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Service Worker\Database is locked for recovering successfully
+2026/11/19-21:21:00.079 3e10 Reusing MANIFEST C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Service Worker\Database/MANIFEST-000001
+2026/11/19-21:21:00.080 3e10 Recovering log #3
+2026/11/19-21:21:00.080 3e10 Reusing old log C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Service Worker\Database/000003.log 
+2026/11/19-21:21:17.738 46e0 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Service Worker\Database, waiting for background work finished
+2026/11/19-21:21:17.739 46e0 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Service Worker\Database, background work finished
+2026/11/19-21:21:17.742 46e0 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Service Worker\Database unlocked successfully

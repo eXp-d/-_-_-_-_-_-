@@ -135,7 +135,16 @@ def make_driver(browser, driver_path=None):
             raise SystemExit(f"Не найден драйвер {exe}")
         opts = webdriver.ChromeOptions()
         opts.binary_location = YANDEX_BROWSER
-        driver = webdriver.Chrome(service=Service(str(exe)), options=opts)
+        try:
+            driver = webdriver.Chrome(service=Service(str(exe)), options=opts)
+        except Exception as err:
+            if "only supports Chrome version" in str(err):
+                found = re.search(r"Current browser version is (\d+)", str(err))
+                version = found.group(1) if found else "<версия>"
+                raise SystemExit(
+                    f"Драйвер ({exe}) не подходит к версии браузера ({version}): Яндекс обновился.\n"
+                    f"Скачайте подходящий драйвер:  python get_chromedriver.py {version}")
+            raise
     else:
         driver = webdriver.Chrome()
     try:
@@ -501,6 +510,8 @@ def main():
     ap.add_argument("--path", default=DEFAULT_PATH,
                     help='ветка дерева через " / ": субъект / ОИК / ТИК (ОИК может отсутствовать)')
     ap.add_argument("--limit", type=int, default=None, help="максимум УИК за запуск")
+    ap.add_argument("--list-only", action="store_true",
+                    help="только записать список всех УИК ветки (эталон для проверки полноты)")
     ap.add_argument("--restart-every", type=int, default=5,
                     help="перезапускать браузер после стольких УИК (сайт ограничивает сессию)")
     ap.add_argument("--pause", type=float, default=4.0, help="пауза между УИК, сек")
@@ -533,6 +544,27 @@ def main():
         except Exception:
             pass
         state["driver"] = start_browser(args)
+
+    if args.list_only:
+        ref_path = OUT_DIR / "reference_uik.csv"
+        count = 0
+        try:
+            with open(ref_path, "w", encoding="utf-8-sig", newline="") as rf:
+                rw = csv.writer(rf)
+                rw.writerow(["region", "oik", "tik", "uik_name", "uik_number"])
+                for up in iter_uik_paths(get_driver, path):
+                    number = re.search(r"№\s*([\w/-]+)", up[-1])
+                    rw.writerow([up[0], " / ".join(up[1:-2]), up[-2] if len(up) >= 2 else "",
+                                 up[-1], number.group(1) if number else ""])
+                    rf.flush()
+                    count += 1
+        finally:
+            try:
+                state["driver"].quit()
+            except Exception:
+                pass
+        print(f"Эталонный список: {count} УИК -> {ref_path}")
+        return
 
     saved = 0
     since_restart = 0

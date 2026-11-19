@@ -24,7 +24,7 @@ import json
 import os
 import re
 import time
-import tomllib                    
+import tomllib                      # чтение toml (встроено в Python 3.11+)
 from datetime import date, datetime
 from pathlib import Path
 
@@ -49,7 +49,7 @@ YANDEX_BROWSER = next((p for p in YANDEX_PATHS if os.path.exists(p)), YANDEX_PAT
 YANDEX_DRIVER = Path("yandexdriver.exe")
 DEBUG_DIR = OUT_DIR / "debug"
 PAUSE = 3.0                            # пауза между страницами (секунды)
-START_URL = "https://5ka.ru/"
+START_URL = "https://www.perekrestok.ru/"
 
 # единицы измерения: название -> (базовая единица, множитель до базовой)
 UNITS = {
@@ -61,8 +61,20 @@ UNITS = {
 # ------------------------- ЧАСТЬ 1. КОНФИГ ---------------------------
 def load_config(path):
     """Читает products.toml и возвращает (настройки, список товаров)."""
-    with open(path, "rb") as f:
-        cfg = tomllib.load(f)
+    try:
+        with open(path, "rb") as f:
+            cfg = tomllib.load(f)
+    except tomllib.TOMLDecodeError as err:
+        line = ""
+        try:
+            number = int(str(err).split("line ")[1].split(",")[0].split(")")[0].split()[0])
+            line = open(path, encoding="utf-8").read().splitlines()[number - 1]
+        except Exception:
+            pass
+        raise SystemExit(
+            f"Ошибка в файле {path}: {err}\nПроблемная строка: {line!r}\n"
+            'Подсказка: названия в [квадратных скобках] пишите латиницей (milk, chicken) '
+            'или в кавычках: ["мясо"."курица"].')
     settings = cfg.pop("settings", {})
     items, seen = [], set()
     for category, groups in cfg.items():          # категория
@@ -75,8 +87,8 @@ def load_config(path):
 
 
 # ------------------------- ЧАСТЬ 2. БРАУЗЕР --------------------------
-def make_driver(headless, browser="chrome"):
-    """browser: 'chrome' или 'yandex'."""
+def make_driver(headless, browser="chrome", driver_path=None):
+    """browser: 'chrome' или 'yandex'. driver_path: свой драйвер (иначе chromedriver.exe, если он есть)."""
     opts = Options()
     profile = Path(f"{PROFILE_BASE}_{browser}")
     opts.add_argument(f"--user-data-dir={profile.resolve()}")
@@ -86,10 +98,35 @@ def make_driver(headless, browser="chrome"):
     if headless:
         opts.add_argument("--headless=new")
     if browser == "yandex":
-        if not YANDEX_DRIVER.exists():
-            raise SystemExit("Не найден yandexdriver.exe в папке проекта (см. инструкцию)")
+        if driver_path:
+            exe = Path(driver_path)
+        elif Path("chromedriver.exe").exists():       # скачан командой get_chromedriver.py
+            exe = Path("chromedriver.exe")
+        else:
+            exe = YANDEX_DRIVER
+        if not exe.exists():
+            raise SystemExit(f"Не найден драйвер {exe}. Выполните: python get_chromedriver.py <версия>")
         opts.binary_location = YANDEX_BROWSER      # запускаем Яндекс Браузер
-        return webdriver.Chrome(service=Service(str(YANDEX_DRIVER)), options=opts)
+        try:
+            return webdriver.Chrome(service=Service(str(exe)), options=opts)
+        except Exception as err:
+            if "only supports Chrome version" in str(err):
+                found = re.search(r"Current browser version is (\d+)", str(err))
+                version = found.group(1) if found else "<версия>"
+                raise SystemExit(
+                    f"Драйвер ({exe}) не подходит к версии браузера ({version}): Яндекс обновился.\n"
+                    f"Скачайте подходящий драйвер:  python get_chromedriver.py {version}\n"
+                    "(версию Chromium видно в сообщении об ошибке или на browser://version).")
+            if "DevToolsActivePort" in str(err) or "crashed" in str(err):
+                raise SystemExit(
+                    "Яндекс Браузер не запустился: скорее всего, профиль занят "
+                    "незакрытым процессом браузера.\n"
+                    "Закройте все окна Яндекса и выполните в PowerShell:\n"
+                    "  taskkill /F /IM browser.exe /T\n"
+                    "  taskkill /F /IM yandexdriver.exe /T\n"
+                    f"Если не поможет, удалите папку {profile}/ и повторите --setup."
+                )
+            raise
     return webdriver.Chrome(options=opts)
 
 
@@ -277,12 +314,18 @@ def main():
     ap.add_argument("--visible", action="store_true", help="показывать окно браузера")
     ap.add_argument("--browser", choices=["chrome", "yandex"], default="chrome",
                     help="каким браузером собирать цены")
+    ap.add_argument("--driver", default=None,
+                    help="путь к драйверу (по умолчанию chromedriver.exe, если он есть, иначе yandexdriver.exe)")
     ap.add_argument("--config", default=str(CONFIG), help="файл со списком товаров")
     args = ap.parse_args()
 
     if args.setup:
-        driver = make_driver(headless=False, browser=args.browser)
-        driver.get(START_URL)
+        driver = make_driver(headless=False, browser=args.browser, driver_path=args.driver)
+        # стартовая страница берётся из products.toml (start_url), чтобы не править код
+        start = START_URL
+        if Path(args.config).exists():
+            start = load_config(args.config)[0].get("start_url", START_URL)
+        driver.get(start)
         input("Выберите город/магазин на сайте, затем нажмите Enter здесь...")
         driver.quit()
         print(f"Готово: выбор сохранён в папке {PROFILE_BASE}_{args.browser}/")
@@ -297,7 +340,7 @@ def main():
     lo, hi = limit * (1 - tol), limit * (1 + tol)
     print(f"Лимит корзины: {limit:.0f} ₽ (допустимо {lo:.0f}-{hi:.0f} ₽)")
 
-    driver = make_driver(headless=not args.visible, browser=args.browser)
+    driver = make_driver(headless=not args.visible, browser=args.browser, driver_path=args.driver)
     results = {}
     try:
         for i, item in enumerate(items, 1):

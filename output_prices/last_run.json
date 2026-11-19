@@ -14,14 +14,14 @@
   "chicken": {
     "group": "chicken",
     "title": "Филе грудки цыплёнка Петелинка охлаждённое",
-    "price_shelf": 549.99,
+    "price_shelf": 479.99,
     "candidates": [
-      549.99
+      479.99
     ],
     "source": "json-ld",
     "amount": 1.0,
     "base_unit": "кг",
-    "price_per_unit": 549.99
+    "price_per_unit": 479.99
   },
   "rice": {
     "group": "rice",

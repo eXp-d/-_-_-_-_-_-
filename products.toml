@@ -23,7 +23,7 @@ url = "https://5ka.ru/product/moloko-selo-zelenoe-pasterizovannoe-3-2-bzmzh-1-94
 qty = 6
 
 # ---------------------------- Мясо и птица ----------------------------
-[мясо.курица]
+[meat.chicken]
 name = "Филе грудки цыплёнка Петелинка охлаждённое"
 url = "https://5ka.ru/product/file-grudki-tsyplyonka-petelinka-okhlazhdyonnoe--2173555/"
 qty = 3

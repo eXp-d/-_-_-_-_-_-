@@ -1,7 +1,7 @@
-2026/10/18-12:25:22.353 4e4 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Sync Data\LevelDB is locked for recovering successfully
-2026/10/18-12:25:22.355 4e4 Reusing MANIFEST C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Sync Data\LevelDB/MANIFEST-000001
-2026/10/18-12:25:22.356 4e4 Recovering log #3
-2026/10/18-12:25:22.357 4e4 Reusing old log C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Sync Data\LevelDB/000003.log 
-2026/10/18-12:25:31.093 3490 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Sync Data\LevelDB, waiting for background work finished
-2026/10/18-12:25:31.093 3490 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Sync Data\LevelDB, background work finished
-2026/10/18-12:25:31.145 3490 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Sync Data\LevelDB unlocked successfully
+2026/11/19-21:19:38.248 40cc File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Sync Data\LevelDB is locked for recovering successfully
+2026/11/19-21:19:38.248 40cc Reusing MANIFEST C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Sync Data\LevelDB/MANIFEST-000001
+2026/11/19-21:19:38.249 40cc Recovering log #3
+2026/11/19-21:19:38.264 40cc Reusing old log C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Sync Data\LevelDB/000003.log 
+2026/11/19-21:20:53.220 4334 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Sync Data\LevelDB, waiting for background work finished
+2026/11/19-21:20:53.220 4334 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Sync Data\LevelDB, background work finished
+2026/11/19-21:20:53.227 4334 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Sync Data\LevelDB unlocked successfully

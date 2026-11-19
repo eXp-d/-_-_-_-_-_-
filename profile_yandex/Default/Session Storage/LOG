@@ -1,7 +1,7 @@
-2026/10/18-12:31:32.062 3948 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Session Storage is locked for recovering successfully
-2026/10/18-12:31:32.066 3948 Reusing MANIFEST C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Session Storage/MANIFEST-000001
-2026/10/18-12:31:32.067 3948 Recovering log #3
-2026/10/18-12:31:32.070 3948 Reusing old log C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Session Storage/000003.log 
-2026/10/18-12:31:45.631 3948 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Session Storage, waiting for background work finished
-2026/10/18-12:31:45.631 3948 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Session Storage, background work finished
-2026/10/18-12:31:46.739 3948 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Session Storage unlocked successfully
+2026/11/19-21:21:00.238 33e0 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Session Storage is locked for recovering successfully
+2026/11/19-21:21:00.242 33e0 Reusing MANIFEST C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Session Storage/MANIFEST-000001
+2026/11/19-21:21:00.243 33e0 Recovering log #3
+2026/11/19-21:21:00.245 33e0 Reusing old log C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Session Storage/000003.log 
+2026/11/19-21:21:17.751 33e0 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Session Storage, waiting for background work finished
+2026/11/19-21:21:17.751 33e0 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Session Storage, background work finished
+2026/11/19-21:21:17.752 33e0 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Session Storage unlocked successfully

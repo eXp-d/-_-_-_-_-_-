@@ -64,6 +64,34 @@
 
 ---
 
+## Очистка и фильтры (второй этап)
+Собранные данные **не изменяются**: модули только читают файлы и возвращают новые структуры.
+Очищенные копии при желании сохраняются отдельно в папку `cleaned/`.
+
+| Модуль | Что внутри |
+|---|---|
+| `filters_common.py` | приведение типов, удаление дубликатов, чтение/запись csv, геометрия, робастная статистика |
+| `filters_airports.py` | `load_airports`, 10 фильтров (регион, полоса, статус, тип, высота, пояс, покрытие, число полос, рамка, радиус), `list_of_rezerv_aeroports` (запасные аэропорты вдоль маршрута) |
+| `filters_elections.py` | `load_elections`, 9 фильтров, `check_completeness`, `find_electoral_sultanates`, `find_atypical_uik`, `atypical_uik_in_non_sultanates` |
+| `filters_retail.py` | `load_prices`, 6 фильтров, недельная инфляция, инфляция по группам и категориям, сравнение скорости роста категорий |
+
+Очистка: единые типы колонок, удаление дубликатов (остаётся наиболее полная запись),
+отбрасывание записей с невозможными значениями.
+
+Пример:
+
+    from filters_airports import load_airports, filter_by_region, list_of_rezerv_aeroports
+    airports = load_airports("output/airports.json")
+    print(list_of_rezerv_aeroports((60.3, 24.9), (56.9, 24.0), delta=100, data=airports))
+
+Эталонный список УИК для проверки полноты:
+
+    python scrape_elections.py --browser yandex --driver chromedriver.exe --list-only
+
+Проверки на искусственных данных: `python test_filters.py`.
+
+---
+
 ## Вспомогательные файлы
 - `check_store.py`: проверка, пускает ли сайт магазина автоматический браузер
 - `save_pages.py`: сохранение страниц сайта для анализа вёрстки
