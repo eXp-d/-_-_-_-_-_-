@@ -237,13 +237,17 @@ def list_of_rezerv_aeroports(start_point: tuple[float, float], end_point: tuple[
                              min_runway_ft: int | None = None, only_open: bool = True,
                              types: str | list[str] | None = None,
                              surfaces: str | list[str] | None = None,
-                             exclude: Iterable[str] = (), limit: int | None = None) -> list[str]:
+                             exclude: Iterable[str] = (), limit: int | None = None,
+                             only_between: bool = False, icao_only: bool = False) -> list[str]:
     """
     Запасные аэропорты вдоль маршрута start_point -> end_point (дуга большого круга):
     все аэропорты не дальше delta км от линии маршрута, в порядке следования.
 
     Параметры отбора: min_runway_ft (самая длинная полоса не короче), only_open,
     types, surfaces, exclude (коды ICAO, которые не нужны), limit (сколько вернуть).
+    only_between=True: только аэропорты МЕЖДУ точками (без тех, что лежат позади старта
+    или за финишем, хотя и в пределах delta км от них).
+    icao_only=True: только настоящие коды ICAO из 4 букв (без внутренних вроде RU-0015).
     Если data не передан, данные читаются из output/airports.json.
     """
     airports = data if data is not None else load_airports()
@@ -259,11 +263,14 @@ def list_of_rezerv_aeroports(start_point: tuple[float, float], end_point: tuple[
 
     found = []
     for icao, rec in airports.items():
-        if icao in skip:
+        if icao in skip or (icao_only and not re.fullmatch(r"[A-Z]{4}", icao)):
             continue
-        dist, along, _ = route_geometry((rec["latitude"], rec["longitude"]), start_point, end_point)
-        if dist <= delta:
-            found.append((along, icao))
+        dist, along, total = route_geometry((rec["latitude"], rec["longitude"]), start_point, end_point)
+        if dist > delta:
+            continue
+        if only_between and not (-0.5 <= along <= total + 0.5):
+            continue
+        found.append((along, icao))
     found.sort()
     result = [icao for _, icao in found]
     return result[:limit] if limit else result

@@ -90,6 +90,20 @@ def test_airports():
     check(fa.list_of_rezerv_aeroports(start, end, 100, data=airports, exclude=["efhk"]) == ["EETN", "EVRA"],
           "exclude")
 
+    behind = {"icao": "EFHV", "latitude": 60.6544, "longitude": 24.8811, "status": "open",
+              "type": "medium_airport", "country": "Finland", "elevation_ft": 430, "timezone": "+3",
+              "runways": [rw("01/19", 3280)]}
+    local = {"icao": "FI-0001", "latitude": 59.9, "longitude": 24.9, "status": "open",
+             "type": "small_airport", "country": "Finland", "elevation_ft": 10, "timezone": "+3",
+             "runways": [rw("09/27", 2000)]}
+    more = fa.clean_airports(RAW_AIRPORTS + [behind, local])
+    default = fa.list_of_rezerv_aeroports(start, end, 100, data=more)
+    check("EFHV" in default and default.index("EFHV") < default.index("EFHK"), "аэропорт позади старта идёт первым")
+    between = fa.list_of_rezerv_aeroports(start, end, 100, data=more, only_between=True)
+    check("EFHV" not in between and "EFHK" in between and "EVRA" in between, "only_between убирает аэропорты позади старта")
+    check("FI-0001" in default and "FI-0001" not in fa.list_of_rezerv_aeroports(start, end, 100, data=more, icao_only=True),
+          "icao_only убирает внутренние коды")
+
 
 # ------------------------------- ВЫБОРЫ -------------------------------
 def make_uik(region, tik, number, voters, turnout, er_share):
