@@ -17,8 +17,8 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from filters_common import (as_list, clean_text, drop_duplicates, normalize_text, read_csv,
-                            to_date, to_float, to_int, write_csv)
+from filters_common import (as_list, clean_text, drop_duplicates, explain_toml_error,
+                            normalize_text, read_csv, to_date, to_float, to_int, write_csv)
 
 Data = list[dict[str, Any]]
 DEFAULT_PRICES = "output_prices/prices.csv"
@@ -33,8 +33,11 @@ def read_products(path: str | Path = DEFAULT_PRODUCTS) -> tuple[dict[str, str], 
     qty: dict[str, float] = {}
     if not Path(path).exists():
         return categories, qty
-    with open(path, "rb") as f:
-        config = tomllib.load(f)
+    try:
+        with open(path, "rb") as f:
+            config = tomllib.load(f)
+    except tomllib.TOMLDecodeError as err:
+        raise ValueError(explain_toml_error(path, err)) from None
     config.pop("settings", None)
     for category, groups in config.items():
         for group, info in groups.items():
@@ -130,18 +133,24 @@ def filter_last_dates(data: Data, count: int) -> Data:
 
 
 # ============================ ИНФЛЯЦИЯ ============================
-def _basket_costs(data: Data, weighted: bool = True) -> dict[date, float]:
+def _by_date(data: Data, weighted: bool = True) -> dict[date, dict[str, float]]:
+    """{дата: {группа: цена (x qty, если weighted)}}. Пропущенные цены не учитываются."""
+    result: dict[date, dict[str, float]] = defaultdict(dict)
+    for r in drop_missing_prices(data):
+        result[r["date"]][r["group"]] = r["price"] * (r["qty"] if weighted else 1.0)
+    return result
+
+
+def _matched(by_date: dict[date, dict[str, float]], first: date, last: date):
     """
-    Стоимость корзины на каждую дату. Берутся только даты, где есть цены ВСЕХ групп
-    выборки (иначе рост «корзины» был бы просто из-за появления новых товаров).
-    weighted=True: цена умножается на qty (сколько кг/л в корзине).
+    Стоимость корзины на две даты по ОБЩИМ товарам (у которых есть цена на обе даты).
+    Так один пропавший при сборе товар не ломает расчёт, а рост корзины не получается
+    просто из-за того, что товар появился или исчез. Возвращает (было, стало, сколько групп) или None.
     """
-    rows = drop_missing_prices(data)
-    groups = {r["group"] for r in rows}
-    by_date: dict[date, dict[str, float]] = defaultdict(dict)
-    for r in rows:
-        by_date[r["date"]][r["group"]] = r["price"] * (r["qty"] if weighted else 1.0)
-    return {d: sum(prices.values()) for d, prices in by_date.items() if set(prices) == groups}
+    common = set(by_date[first]) & set(by_date[last])
+    if not common:
+        return None
+    return (sum(by_date[first][g] for g in common), sum(by_date[last][g] for g in common), len(common))
 
 
 def _change(first: float, last: float, days: int) -> dict[str, float | None]:
@@ -154,20 +163,25 @@ def _change(first: float, last: float, days: int) -> dict[str, float | None]:
 def weekly_inflation(data: Data, groups: str | list[str] | None = None,
                      weighted: bool = True, normalize_to_week: bool = True) -> list[dict[str, Any]]:
     """
-    Недельная инфляция корзины: изменение стоимости между соседними наблюдениями.
+    Недельная инфляция корзины: изменение стоимости между соседними наблюдениями
+    (по товарам, у которых есть цена на обе даты; groups_used - сколько их было).
     normalize_to_week=True пересчитывает на 7 дней, если наблюдения не ровно раз в неделю.
     groups - считать только по этим группам (по умолчанию по всем).
     """
     sample = filter_by_group(data, groups) if groups else data
-    costs = _basket_costs(sample, weighted)
-    days = sorted(costs)
+    by_date = _by_date(sample, weighted)
+    days = sorted(by_date)
     result = []
     for prev, cur in zip(days, days[1:]):
+        matched = _matched(by_date, prev, cur)
+        if matched is None:
+            continue
+        before, after, used = matched
         gap = (cur - prev).days
-        ratio = costs[cur] / costs[prev]
+        ratio = after / before
         pct = (ratio ** (7 / gap) - 1) * 100 if normalize_to_week and gap > 0 else (ratio - 1) * 100
-        result.append({"date": cur, "prev_date": prev, "days": gap, "basket_cost": costs[cur],
-                       "inflation_pct": pct})
+        result.append({"date": cur, "prev_date": prev, "days": gap, "basket_cost": after,
+                       "groups_used": used, "inflation_pct": pct})
     return result
 
 
@@ -187,18 +201,20 @@ def inflation_by_group(data: Data) -> dict[str, dict[str, Any]]:
 
 
 def inflation_by_category(data: Data, weighted: bool = True) -> dict[str, dict[str, Any]]:
-    """Инфляция каждой категории (корзина категории с весами qty)."""
+    """Инфляция каждой категории: корзина категории (с весами qty), от первой до последней даты."""
     result = {}
     for category in sorted({r["category"] for r in data}):
-        costs = _basket_costs(filter_by_category(data, category), weighted)
-        days = sorted(costs)
-        if len(days) < 2:
+        by_date = _by_date(filter_by_category(data, category), weighted)
+        days = sorted(by_date)
+        matched = _matched(by_date, days[0], days[-1]) if len(days) >= 2 else None
+        if matched is None:
             result[category] = {"observations": len(days), "change_pct": None, "weekly_avg_pct": None}
             continue
+        before, after, used = matched
         d0, d1 = days[0], days[-1]
         result[category] = {"observations": len(days), "first_date": d0, "last_date": d1,
-                            "first_cost": costs[d0], "last_cost": costs[d1],
-                            **_change(costs[d0], costs[d1], (d1 - d0).days)}
+                            "first_cost": before, "last_cost": after, "groups_used": used,
+                            **_change(before, after, (d1 - d0).days)}
     return result
 
 
@@ -220,7 +236,29 @@ def compare_category_growth(data: Data, weighted: bool = True) -> list[dict[str,
 
 if __name__ == "__main__":
     stats: dict = {}
-    base = load_prices(report=stats)
-    print("Очистка:", stats)
-    print("Недельная инфляция:", weekly_inflation(base))
-    print("По категориям:", compare_category_growth(base))
+    try:
+        base = load_prices(report=stats)
+    except ValueError as err:
+        raise SystemExit(str(err))
+    dates = sorted({r["date"] for r in base})
+    print(f"Очистка: {stats}")
+    print(f"Наблюдений (дат): {len(dates)}" + (f", с {dates[0]} по {dates[-1]}" if dates else ""))
+
+    print("\nНЕДЕЛЬНАЯ ИНФЛЯЦИЯ КОРЗИНЫ (в пересчёте на 7 дней):")
+    weekly = weekly_inflation(base)
+    if not weekly:
+        print("  нужно хотя бы две даты с ценами одних и тех же товаров")
+    for w in weekly:
+        print(f"  {w['prev_date']} -> {w['date']} ({w['days']} дн.): "
+              f"{w['inflation_pct']:+.2f}% | корзина {w['basket_cost']:.0f} ₽ | товаров в расчёте: {w['groups_used']}")
+
+    print("\nПО КАТЕГОРИЯМ (скорость роста, % в неделю):")
+    for row in compare_category_growth(base):
+        print(f"  {row['category']:12} {row['weekly_avg_pct']:+.2f}%  за период {row['change_pct']:+.2f}%  ({row['direction']})")
+
+    print("\nПО ГРУППАМ ТОВАРОВ:")
+    for group, info in inflation_by_group(base).items():
+        if info["change_pct"] is None:
+            print(f"  {group:10} данных мало (наблюдений: {info['observations']})")
+        else:
+            print(f"  {group:10} {info['first_price']:.2f} -> {info['last_price']:.2f} ₽/кг,л: {info['change_pct']:+.2f}%")

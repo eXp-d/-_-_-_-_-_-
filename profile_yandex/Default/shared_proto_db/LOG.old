@@ -1,4 +1,7 @@
-2026/11/19-21:19:38.413 22d4 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\shared_proto_db is locked for recovering successfully
-2026/11/19-21:19:38.413 22d4 Reusing MANIFEST C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\shared_proto_db/MANIFEST-000001
-2026/11/19-21:19:38.414 22d4 Recovering log #3
-2026/11/19-21:19:38.415 22d4 Reusing old log C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\shared_proto_db/000003.log 
+2026/11/27-23:48:34.385 1e84 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\shared_proto_db is locked for recovering successfully
+2026/11/27-23:48:34.385 1e84 Reusing MANIFEST C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\shared_proto_db/MANIFEST-000001
+2026/11/27-23:48:34.385 1e84 Recovering log #3
+2026/11/27-23:48:34.386 1e84 Reusing old log C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\shared_proto_db/000003.log 
+2026/11/27-23:49:10.399 1e84 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\shared_proto_db, waiting for background work finished
+2026/11/27-23:49:10.399 1e84 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\shared_proto_db, background work finished
+2026/11/27-23:49:10.402 1e84 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\shared_proto_db unlocked successfully

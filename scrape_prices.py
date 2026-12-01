@@ -23,6 +23,8 @@ import csv
 import json
 import os
 import re
+import subprocess
+import sys
 import time
 import tomllib                      # чтение toml (встроено в Python 3.11+)
 from datetime import date, datetime
@@ -87,7 +89,7 @@ def load_config(path):
 
 
 # ------------------------- ЧАСТЬ 2. БРАУЗЕР --------------------------
-def make_driver(headless, browser="chrome", driver_path=None):
+def make_driver(headless, browser="chrome", driver_path=None, _retried=False):
     """browser: 'chrome' или 'yandex'. driver_path: свой драйвер (иначе chromedriver.exe, если он есть)."""
     opts = Options()
     profile = Path(f"{PROFILE_BASE}_{browser}")
@@ -113,6 +115,12 @@ def make_driver(headless, browser="chrome", driver_path=None):
             if "only supports Chrome version" in str(err):
                 found = re.search(r"Current browser version is (\d+)", str(err))
                 version = found.group(1) if found else "<версия>"
+                if not _retried and found and Path("get_chromedriver.py").exists():
+                    # Яндекс обновился: докачиваем подходящий драйвер и пробуем ещё раз (важно для запуска по расписанию)
+                    print(f"Яндекс обновился (Chromium {version}). Скачиваю подходящий драйвер...")
+                    result = subprocess.run([sys.executable, "get_chromedriver.py", version])
+                    if result.returncode == 0:
+                        return make_driver(headless, browser, None, _retried=True)
                 raise SystemExit(
                     f"Драйвер ({exe}) не подходит к версии браузера ({version}): Яндекс обновился.\n"
                     f"Скачайте подходящий драйвер:  python get_chromedriver.py {version}\n"

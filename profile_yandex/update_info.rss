@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<rss version="2.0" xmlns:version="http://storage.ape.yandex.net/get/browser/web_components/versionmodule"
+    xmlns:update="http://storage.ape.yandex.net/get/browser/web_components/updatemodule">
+  <channel>
+    <title>Yandex</title>
+    <link>https://www.yandex.ru/</link>
+    <description>Yandex</description>
+    <managingEditor>support@browser.yandex.ru</managingEditor>
+    <item>
+      <title>Yandex</title>
+      <link>https://www.yandex.ru/</link>
+      <description>Yandex 26.11.1.1152</description>
+      <pubDate>Mon, 23 Nov 2026 19:44:33 UTC</pubDate>
+      <guid>https://cdn.browser.yandex.net/browser/update/26_11_1_1152_122665_w_s_r/yandex.exe</guid>
+      <version:nick>yabrowser</version:nick>
+      <version:distsize>198957000</version:distsize>
+      <version:md5>919c3774fee3136897a98530da3ecea8</version:md5>
+      <version:distargs>--do-not-launch-browser --silent</version:distargs>
+      <version:platform>winnt</version:platform>
+      <version:version>26.11.1.1152</version:version>
+      <version:status>critical</version:status>
+      <version:uac_dlg>hide</version:uac_dlg>
+    </item>
+  </channel>
+</rss>

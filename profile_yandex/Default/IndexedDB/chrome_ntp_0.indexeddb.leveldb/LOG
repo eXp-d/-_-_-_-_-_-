@@ -1,7 +1,7 @@
-2026/11/19-21:19:39.113 4334 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\IndexedDB\chrome_ntp_0.indexeddb.leveldb is locked for recovering successfully
-2026/11/19-21:19:39.114 4334 Reusing MANIFEST C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\IndexedDB\chrome_ntp_0.indexeddb.leveldb/MANIFEST-000001
-2026/11/19-21:19:39.114 4334 Recovering log #3
-2026/11/19-21:19:39.115 4334 Reusing old log C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\IndexedDB\chrome_ntp_0.indexeddb.leveldb/000003.log 
-2026/11/19-21:20:53.228 4334 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\IndexedDB\chrome_ntp_0.indexeddb.leveldb, waiting for background work finished
-2026/11/19-21:20:53.231 4334 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\IndexedDB\chrome_ntp_0.indexeddb.leveldb, background work finished
-2026/11/19-21:20:53.231 4334 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\IndexedDB\chrome_ntp_0.indexeddb.leveldb unlocked successfully
+2026/11/27-23:48:34.833 1e84 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\IndexedDB\chrome_ntp_0.indexeddb.leveldb is locked for recovering successfully
+2026/11/27-23:48:34.833 1e84 Reusing MANIFEST C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\IndexedDB\chrome_ntp_0.indexeddb.leveldb/MANIFEST-000001
+2026/11/27-23:48:34.833 1e84 Recovering log #3
+2026/11/27-23:48:34.899 1e84 Reusing old log C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\IndexedDB\chrome_ntp_0.indexeddb.leveldb/000003.log 
+2026/11/27-23:49:10.382 3948 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\IndexedDB\chrome_ntp_0.indexeddb.leveldb, waiting for background work finished
+2026/11/27-23:49:10.395 3948 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\IndexedDB\chrome_ntp_0.indexeddb.leveldb, background work finished
+2026/11/27-23:49:10.395 3948 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\IndexedDB\chrome_ntp_0.indexeddb.leveldb unlocked successfully

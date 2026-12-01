@@ -1,7 +1,7 @@
-2026/11/19-21:20:34.991 4334 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\IndexedDB\https_5ka.ru_0.indexeddb.leveldb is locked for recovering successfully
-2026/11/19-21:20:34.992 4334 Reusing MANIFEST C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\IndexedDB\https_5ka.ru_0.indexeddb.leveldb/MANIFEST-000001
-2026/11/19-21:20:34.992 4334 Recovering log #6
-2026/11/19-21:20:34.992 4334 Reusing old log C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\IndexedDB\https_5ka.ru_0.indexeddb.leveldb/000006.log 
-2026/11/19-21:20:53.228 cc4 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\IndexedDB\https_5ka.ru_0.indexeddb.leveldb, waiting for background work finished
-2026/11/19-21:20:53.231 cc4 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\IndexedDB\https_5ka.ru_0.indexeddb.leveldb, background work finished
-2026/11/19-21:20:53.231 cc4 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\IndexedDB\https_5ka.ru_0.indexeddb.leveldb unlocked successfully
+2026/11/27-23:48:38.863 1040 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\IndexedDB\https_5ka.ru_0.indexeddb.leveldb is locked for recovering successfully
+2026/11/27-23:48:38.863 1040 Reusing MANIFEST C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\IndexedDB\https_5ka.ru_0.indexeddb.leveldb/MANIFEST-000001
+2026/11/27-23:48:38.863 1040 Recovering log #6
+2026/11/27-23:48:38.864 1040 Reusing old log C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\IndexedDB\https_5ka.ru_0.indexeddb.leveldb/000006.log 
+2026/11/27-23:49:10.382 3968 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\IndexedDB\https_5ka.ru_0.indexeddb.leveldb, waiting for background work finished
+2026/11/27-23:49:10.395 3968 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\IndexedDB\https_5ka.ru_0.indexeddb.leveldb, background work finished
+2026/11/27-23:49:10.395 3968 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\IndexedDB\https_5ka.ru_0.indexeddb.leveldb unlocked successfully

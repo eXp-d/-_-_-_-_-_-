@@ -206,3 +206,22 @@ def robust_z_scores(values: list[float]) -> list[float]:
     if spread > 0:
         return [(v - med) / spread for v in values]
     return [0.0 for _ in values]
+
+
+# ----------------------------- toml -----------------------------
+def explain_toml_error(path: str | Path, error: Exception) -> str:
+    """Понятное сообщение, если toml-файл (например products.toml) написан с ошибкой."""
+    text = str(error)
+    match = re.search(r"line (\d+)", text)
+    line_text = ""
+    if match:
+        try:
+            line_text = Path(path).read_text(encoding="utf-8").splitlines()[int(match.group(1)) - 1]
+        except Exception:
+            pass
+    message = f"Ошибка в файле {path}: {text}."
+    if line_text:
+        message += f"\nПроблемная строка: {line_text!r}"
+    message += ("\nПодсказка: названия в [квадратных скобках] пишите латиницей (milk, chicken) "
+                "или в кавычках: [\"мясо\".\"курица\"]. Проверьте также лишние символы и скобки.")
+    return message

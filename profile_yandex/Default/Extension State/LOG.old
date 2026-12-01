@@ -1,7 +1,7 @@
-2026/11/19-21:19:38.609 4334 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Extension State is locked for recovering successfully
-2026/11/19-21:19:38.609 4334 Reusing MANIFEST C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Extension State/MANIFEST-000001
-2026/11/19-21:19:38.610 4334 Recovering log #3
-2026/11/19-21:19:38.610 4334 Reusing old log C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Extension State/000003.log 
-2026/11/19-21:20:53.165 3ba0 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Extension State, waiting for background work finished
-2026/11/19-21:20:53.165 3ba0 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Extension State, background work finished
-2026/11/19-21:20:53.219 3ba0 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Extension State unlocked successfully
+2026/11/27-23:48:34.523 1e84 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Extension State is locked for recovering successfully
+2026/11/27-23:48:34.524 1e84 Reusing MANIFEST C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Extension State/MANIFEST-000001
+2026/11/27-23:48:34.524 1e84 Recovering log #3
+2026/11/27-23:48:34.524 1e84 Reusing old log C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Extension State/000003.log 
+2026/11/27-23:49:10.379 1c90 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Extension State, waiting for background work finished
+2026/11/27-23:49:10.380 1c90 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Extension State, background work finished
+2026/11/27-23:49:10.383 1c90 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Extension State unlocked successfully

@@ -1,7 +1,10 @@
-2026/11/19-21:19:38.248 40cc File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Sync Data\LevelDB is locked for recovering successfully
-2026/11/19-21:19:38.248 40cc Reusing MANIFEST C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Sync Data\LevelDB/MANIFEST-000001
-2026/11/19-21:19:38.249 40cc Recovering log #3
-2026/11/19-21:19:38.264 40cc Reusing old log C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Sync Data\LevelDB/000003.log 
-2026/11/19-21:20:53.220 4334 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Sync Data\LevelDB, waiting for background work finished
-2026/11/19-21:20:53.220 4334 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Sync Data\LevelDB, background work finished
-2026/11/19-21:20:53.227 4334 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Sync Data\LevelDB unlocked successfully
+2026/11/27-23:48:34.243 1324 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Sync Data\LevelDB is locked for recovering successfully
+2026/11/27-23:48:34.247 1324 Reusing MANIFEST C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Sync Data\LevelDB/MANIFEST-000001
+2026/11/27-23:48:34.247 1324 Recovering log #3
+2026/11/27-23:48:34.248 1324 Reusing old log C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Sync Data\LevelDB/000003.log 
+2026/11/27-23:48:51.018 1e84 Level-0 table #5: started
+2026/11/27-23:48:51.046 1e84 Level-0 table #5: 206615 bytes OK
+2026/11/27-23:48:51.053 1e84 Delete type=0 #3
+2026/11/27-23:49:10.381 7dc Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Sync Data\LevelDB, waiting for background work finished
+2026/11/27-23:49:10.383 7dc Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Sync Data\LevelDB, background work finished
+2026/11/27-23:49:10.383 7dc File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Sync Data\LevelDB unlocked successfully

@@ -11,17 +11,29 @@
     "base_unit": "л",
     "price_per_unit": 107.85
   },
+  "eggs": {
+    "group": "eggs",
+    "title": "Яйцо куриное Лето пищевое С1 10шт.",
+    "price_shelf": 114.99,
+    "candidates": [
+      114.99
+    ],
+    "source": "json-ld",
+    "amount": 0.6,
+    "base_unit": "кг",
+    "price_per_unit": 191.65
+  },
   "chicken": {
     "group": "chicken",
     "title": "Филе грудки цыплёнка Петелинка охлаждённое",
-    "price_shelf": 479.99,
+    "price_shelf": 579.99,
     "candidates": [
-      479.99
+      579.99
     ],
     "source": "json-ld",
     "amount": 1.0,
     "base_unit": "кг",
-    "price_per_unit": 479.99
+    "price_per_unit": 579.99
   },
   "rice": {
     "group": "rice",
@@ -34,5 +46,41 @@
     "amount": 0.45,
     "base_unit": "кг",
     "price_per_unit": 366.64
+  },
+  "sugar": {
+    "group": "sugar",
+    "title": "Сахар белый свекловичный кристаллический 3кг",
+    "price_shelf": 64.99,
+    "candidates": [
+      64.99
+    ],
+    "source": "json-ld",
+    "amount": 3.0,
+    "base_unit": "кг",
+    "price_per_unit": 21.66
+  },
+  "pelmeni": {
+    "group": "pelmeni",
+    "title": "Пельмени Сибирская Коллекция классические 700г",
+    "price_shelf": 699.99,
+    "candidates": [
+      699.99
+    ],
+    "source": "json-ld",
+    "amount": 0.7,
+    "base_unit": "кг",
+    "price_per_unit": 999.99
+  },
+  "potato": {
+    "group": "potato",
+    "title": "Картофель отечественный",
+    "price_shelf": 43.6,
+    "candidates": [
+      43.6
+    ],
+    "source": "json-ld",
+    "amount": 1.0,
+    "base_unit": "кг",
+    "price_per_unit": 43.6
   }
 }

@@ -10,6 +10,7 @@ from datetime import date, timedelta
 import filters_airports as fa
 import filters_elections as fe
 import filters_retail as fr
+import fit_basket as fb
 
 passed = 0
 
@@ -233,9 +234,44 @@ def test_retail():
     check([r["direction"] for r in ranking] == ["рост", "без изменений", "падение"], "направления")
     check(fr.weekly_inflation(fr.filter_last_dates(data, 1)) == [], "одна дата - инфляции нет")
 
+    # на последнюю дату цена молока не собрана: расчёт идёт по общим товарам (рис и курица)
+    gap_rows = build_prices()[:5]
+    gap_rows[4]["milk"] = ""
+    gap_data = fr.clean_prices(gap_rows, categories, qty)
+    gap_infl = fr.weekly_inflation(gap_data)
+    check(len(gap_infl) == 4 and gap_infl[-1]["groups_used"] == 2 and gap_infl[0]["groups_used"] == 3,
+          f"пропуск товара: {gap_infl}")
+    expected = ((2 * 200 * 0.995 ** 4 + 1500) / (2 * 200 * 0.995 ** 3 + 1500) - 1) * 100
+    check(abs(gap_infl[-1]["inflation_pct"] - expected) < 1e-3, "значение по общим товарам")
+    check(fr.inflation_by_category(gap_data)["dairy"]["change_pct"] is not None, "категория с пропуском")
+
+
+def test_fit_basket():
+    import tempfile
+    from pathlib import Path
+    prices = {"milk": 108.0, "eggs": 217.0, "chicken": 550.0, "rice": 367.0,
+              "bread": 257.0, "sugar": 83.0, "pelmeni": 470.0, "potato": 55.0}
+    qty = {"milk": 13, "eggs": 2.5, "chicken": 6, "rice": 3, "bread": 6, "sugar": 3, "pelmeni": 3, "potato": 12}
+    limit = 39730 * 0.25
+    new = fb.suggest_quantities(prices, qty, limit)
+    total = fb.basket_total(prices, new)
+    check(limit * 0.95 <= total <= limit * 1.05, f"корзина вне лимита: {total}")
+    check(all(v >= 0.5 and (v * 2) == int(v * 2) for v in new.values()), "количества кратны 0,5")
+    cheap = {"a": 10.0, "b": 20.0}                                  # сильный недобор: нужно много увеличить
+    fitted = fb.suggest_quantities(cheap, {"a": 1, "b": 1}, 1000)
+    check(950 <= fb.basket_total(cheap, fitted) <= 1050, "недобор исправлен")
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "prices.csv"
+        path.write_text("n,date,milk,eggs,basket_total,basket_ok\n1,2026-10-05,100,200,,\n2,2026-10-12,105,,,\n",
+                        encoding="utf-8")
+        date_found, found = fb.load_latest_prices(path, ["milk", "eggs"])
+        check(date_found == "2026-10-05" and found == {"milk": 100.0, "eggs": 200.0},
+              "берётся последняя строка с ценами всех групп")
+
 
 if __name__ == "__main__":
     test_airports()
     test_elections()
     test_retail()
+    test_fit_basket()
     print(f"ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ ({passed})")

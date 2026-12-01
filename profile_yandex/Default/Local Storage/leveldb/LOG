@@ -1,7 +1,7 @@
-2026/11/19-21:21:00.078 33e0 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Local Storage\leveldb is locked for recovering successfully
-2026/11/19-21:21:00.085 33e0 Reusing MANIFEST C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Local Storage\leveldb/MANIFEST-000001
-2026/11/19-21:21:00.086 33e0 Recovering log #4
-2026/11/19-21:21:00.140 33e0 Reusing old log C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Local Storage\leveldb/000004.log 
-2026/11/19-21:21:17.751 26f4 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Local Storage\leveldb, waiting for background work finished
-2026/11/19-21:21:17.751 26f4 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Local Storage\leveldb, background work finished
-2026/11/19-21:21:17.858 26f4 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Local Storage\leveldb unlocked successfully
+2026/11/30-00:30:06.217 414 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Local Storage\leveldb is locked for recovering successfully
+2026/11/30-00:30:06.220 414 Reusing MANIFEST C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Local Storage\leveldb/MANIFEST-000001
+2026/11/30-00:30:06.221 414 Recovering log #7
+2026/11/30-00:30:06.226 414 Reusing old log C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Local Storage\leveldb/000007.log 
+2026/11/30-00:30:43.384 12d0 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Local Storage\leveldb, waiting for background work finished
+2026/11/30-00:30:43.384 12d0 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Local Storage\leveldb, background work finished
+2026/11/30-00:30:43.417 12d0 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Local Storage\leveldb unlocked successfully
