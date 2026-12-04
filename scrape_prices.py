@@ -138,8 +138,8 @@ def make_driver(headless, browser="chrome", driver_path=None, _retried=False):
     return webdriver.Chrome(options=opts)
 
 
-def get_page(driver, url):
-    """Открывает страницу и ждёт, пока на ней появятся цены."""
+def get_page(driver, url, extra_wait=0):
+    """Открывает страницу и ждёт, пока на ней появятся цены (extra_wait - доп. ожидание, сек)."""
     driver.get(url)
     try:
         WebDriverWait(driver, 20).until(
@@ -147,7 +147,7 @@ def get_page(driver, url):
         )
     except Exception:
         pass
-    time.sleep(PAUSE)
+    time.sleep(PAUSE + extra_wait)
     return driver.page_source
 
 
@@ -266,9 +266,17 @@ def get_amount(item, title):
     return amount * factor, base
 
 
-def scrape_item(driver, item, mode):
-    html = get_page(driver, item["url"])
-    title, candidates, source = extract_prices(html)
+def scrape_item(driver, item, mode, attempts=3):
+    """Открывает страницу товара; если цена не найдена (страница не успела достроиться),
+    перезагружает её и ждёт дольше - до `attempts` попыток."""
+    html, title, candidates, source = "", "", [], ""
+    for attempt in range(attempts):
+        html = get_page(driver, item["url"], extra_wait=6 * attempt)
+        title, candidates, source = extract_prices(html)
+        if candidates:
+            break
+        if attempt + 1 < attempts:
+            print(f"      ({item['group']}: цена не найдена, пробую ещё раз)")
     if not candidates:
         DEBUG_DIR.mkdir(parents=True, exist_ok=True)
         (DEBUG_DIR / f"{item['group']}.html").write_text(html, encoding="utf-8")

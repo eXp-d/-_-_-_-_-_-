@@ -174,3 +174,19 @@
 2026-11-29 21:30:10.652 [0] OpenAndWriteHeader done
 2026-11-29 21:30:10.652 [0] TruncateOrOpenFile done
 2026-11-29 21:30:43.383 [0] CommandStorageBackend done
+2026-12-04 08:43:38.827 [0] InitSessionLog done
+2026-12-04 08:43:38.829 [0] ReadLastSessionCommands
+2026-12-04 08:43:38.829 [3]   SessionState (2)
+2026-12-04 08:43:38.829 [0]     13440461410649492: 30
+2026-12-04 08:43:38.830 [0]     13440286126513686: 30
+2026-12-04 08:43:38.830 [1]   Init
+2026-12-04 08:43:38.840 [0]   Init done
+2026-12-04 08:43:38.840 [0]   ReadCommandsFromFile
+2026-12-04 08:43:38.840 [1]   ReadCommandsFromFile done: 30 (46)
+2026-12-04 08:43:38.840 [0] ReadLastSessionCommands done
+2026-12-04 08:43:41.204 [46] AppendCommandsWithReset
+2026-12-04 08:43:41.204 [0] TruncateOrOpenFile
+2026-12-04 08:43:41.204 [0] OpenAndWriteHeader
+2026-12-04 08:43:41.204 [0] OpenAndWriteHeader done
+2026-12-04 08:43:41.204 [0] TruncateOrOpenFile done
+2026-12-04 08:44:17.803 [0] CommandStorageBackend done

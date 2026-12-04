@@ -38,26 +38,38 @@
   "rice": {
     "group": "rice",
     "title": "Рис Global Village Басмати шлифованный 450г",
-    "price_shelf": 164.99,
+    "price_shelf": 148.49,
     "candidates": [
-      164.99
+      148.49
     ],
     "source": "json-ld",
     "amount": 0.45,
     "base_unit": "кг",
-    "price_per_unit": 366.64
+    "price_per_unit": 329.98
+  },
+  "bread": {
+    "group": "bread",
+    "title": "Хлебец Хлебный дом Стройный рецепт без дрожжей нарезка 350г",
+    "price_shelf": 79.99,
+    "candidates": [
+      79.99
+    ],
+    "source": "json-ld",
+    "amount": 0.35,
+    "base_unit": "кг",
+    "price_per_unit": 228.54
   },
   "sugar": {
     "group": "sugar",
     "title": "Сахар белый свекловичный кристаллический 3кг",
-    "price_shelf": 64.99,
+    "price_shelf": 60.99,
     "candidates": [
-      64.99
+      60.99
     ],
     "source": "json-ld",
     "amount": 3.0,
     "base_unit": "кг",
-    "price_per_unit": 21.66
+    "price_per_unit": 20.33
   },
   "pelmeni": {
     "group": "pelmeni",
@@ -74,13 +86,13 @@
   "potato": {
     "group": "potato",
     "title": "Картофель отечественный",
-    "price_shelf": 43.6,
+    "price_shelf": 44.09,
     "candidates": [
-      43.6
+      44.09
     ],
     "source": "json-ld",
     "amount": 1.0,
     "base_unit": "кг",
-    "price_per_unit": 43.6
+    "price_per_unit": 44.09
   }
 }

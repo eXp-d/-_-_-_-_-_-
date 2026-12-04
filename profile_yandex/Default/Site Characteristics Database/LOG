@@ -1,7 +1,7 @@
-2026/11/30-00:30:06.190 1d4c File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Site Characteristics Database is locked for recovering successfully
-2026/11/30-00:30:06.190 1d4c Reusing MANIFEST C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Site Characteristics Database/MANIFEST-000001
-2026/11/30-00:30:06.191 1d4c Recovering log #3
-2026/11/30-00:30:06.210 1d4c Reusing old log C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Site Characteristics Database/000003.log 
-2026/11/30-00:30:43.378 34c0 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Site Characteristics Database, waiting for background work finished
-2026/11/30-00:30:43.417 34c0 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Site Characteristics Database, background work finished
-2026/11/30-00:30:43.417 34c0 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Site Characteristics Database unlocked successfully
+2026/12/04-11:43:38.723 2de4 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Site Characteristics Database is locked for recovering successfully
+2026/12/04-11:43:38.724 2de4 Reusing MANIFEST C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Site Characteristics Database/MANIFEST-000001
+2026/12/04-11:43:38.724 2de4 Recovering log #3
+2026/12/04-11:43:38.727 2de4 Reusing old log C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Site Characteristics Database/000003.log 
+2026/12/04-11:44:17.801 1020 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Site Characteristics Database, waiting for background work finished
+2026/12/04-11:44:17.805 1020 Deletion DBImpl for C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Site Characteristics Database, background work finished
+2026/12/04-11:44:17.805 1020 File C:\Users\Даниил\Desktop\мти\аэропорты\profile_yandex\Default\Site Characteristics Database unlocked successfully
