@@ -1,0 +1,15 @@
+# Данные браузера, которыми управляет selenium (НЕЛЬЗЯ выкладывать: cookie, кэш, сессии)
+profile_*/
+chrome_profile/
+
+# Драйверы браузеров (скачиваются командой get_chromedriver.py)
+chromedriver.exe
+yandexdriver.exe
+
+# Служебные и временные файлы
+saved_pages/
+data/
+__pycache__/
+output_prices/debug/
+output_elections/debug/
+output_prices/prices_old_*.csv

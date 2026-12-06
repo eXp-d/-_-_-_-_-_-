@@ -1,0 +1,98 @@
+{
+  "milk": {
+    "group": "milk",
+    "title": "Молоко Село Зеленое пастеризованное 3.2% БЗМЖ 1.947л",
+    "price_shelf": 209.99,
+    "candidates": [
+      209.99
+    ],
+    "source": "json-ld",
+    "amount": 1.947,
+    "base_unit": "л",
+    "price_per_unit": 107.85
+  },
+  "eggs": {
+    "group": "eggs",
+    "title": "Яйцо куриное Лето пищевое С1 10шт.",
+    "price_shelf": 114.99,
+    "candidates": [
+      114.99
+    ],
+    "source": "json-ld",
+    "amount": 0.6,
+    "base_unit": "кг",
+    "price_per_unit": 191.65
+  },
+  "chicken": {
+    "group": "chicken",
+    "title": "Филе грудки цыплёнка Петелинка охлаждённое",
+    "price_shelf": 579.99,
+    "candidates": [
+      579.99
+    ],
+    "source": "json-ld",
+    "amount": 1.0,
+    "base_unit": "кг",
+    "price_per_unit": 579.99
+  },
+  "rice": {
+    "group": "rice",
+    "title": "Рис Global Village Басмати шлифованный 450г",
+    "price_shelf": 148.49,
+    "candidates": [
+      148.49
+    ],
+    "source": "json-ld",
+    "amount": 0.45,
+    "base_unit": "кг",
+    "price_per_unit": 329.98
+  },
+  "bread": {
+    "group": "bread",
+    "title": "Хлебец Хлебный дом Стройный рецепт без дрожжей нарезка 350г",
+    "price_shelf": 79.99,
+    "candidates": [
+      79.99
+    ],
+    "source": "json-ld",
+    "amount": 0.35,
+    "base_unit": "кг",
+    "price_per_unit": 228.54
+  },
+  "sugar": {
+    "group": "sugar",
+    "title": "Сахар белый свекловичный кристаллический 3кг",
+    "price_shelf": 60.99,
+    "candidates": [
+      60.99
+    ],
+    "source": "json-ld",
+    "amount": 3.0,
+    "base_unit": "кг",
+    "price_per_unit": 20.33
+  },
+  "pelmeni": {
+    "group": "pelmeni",
+    "title": "Пельмени Сибирская Коллекция классические 700г",
+    "price_shelf": 699.99,
+    "candidates": [
+      699.99
+    ],
+    "source": "json-ld",
+    "amount": 0.7,
+    "base_unit": "кг",
+    "price_per_unit": 999.99
+  },
+  "potato": {
+    "group": "potato",
+    "title": "Картофель отечественный",
+    "price_shelf": 44.09,
+    "candidates": [
+      44.09
+    ],
+    "source": "json-ld",
+    "amount": 1.0,
+    "base_unit": "кг",
+    "price_per_unit": 44.09
+  }
+}
